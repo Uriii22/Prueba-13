@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Alma Gemela</title>
+    <style>
+        body {
+            background-color: #fff0f5; /* Fondo rosa pastel */
+            color: #4a3b32;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            user-select: none;
+        }
+        #container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.4);
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            border: 2px solid #ffb6c1;
+        }
+        h2 { color: #ff69b4; margin-top: 0; font-size: 24px; }
+        .heart { font-size: 40px; color: #ff69b4; margin: 10px 0; }
+        input {
+            width: 85%;
+            padding: 12px;
+            background: #fff9fa;
+            border: 2px solid #ffc0cb;
+            color: #4a3b32;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        input:focus { border-color: #ff69b4; outline: none; }
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 90%;
+            transition: background 0.2s;
+        }
+        button:hover { background-color: #ff1493; }
+        #loading { display: none; margin: 20px 0; color: #ff69b4; font-weight: bold; }
+        #result { 
+            display: none; 
+            margin-top: 25px; 
+            padding: 15px; 
+            background: #fff9fa; 
+            border-radius: 12px; 
+            border: 2px dashed #ffb6c1;
+        }
+        .initial-box {
+            font-size: 60px;
+            font-weight: bold;
+            color: #ff1493;
+            margin: 10px 0;
+            text-shadow: 2px 2px #ffe4e1;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <h2>Destino Amoroso</h2>
+    <div class="heart">💖</div>
+    <p>Introduce tu nombre para revelar la inicial del nombre de tu alma gemela según el destino.</p>
+    
+    <input type="text" id="username" placeholder="Escribe tu nombre..." autocomplete="off">
+    <br>
+    <button onclick="calculateSoulmate()">Consultar al Destino</button>
+
+    <div id="loading">Consultando astros... 🌟</div>
+
+    <div id="result">
+        <span style="font-size: 14px; color: #888;">La inicial de tu alma gemela es:</span>
+        <div class="initial-box" id="res-letter">?</div>
+        <p id="res-comment" style="margin: 0; font-size: 14px; font-style: italic; color: #666;"></p>
+    </div>
+</div>
+
+<script>
+async function calculateSoulmate() {
+    let nameInput = document.getElementById("username").value.trim();
+    if (!nameInput) return alert("Por favor, escribe tu nombre primero.");
+
+    // Limpiar el nombre quitando tildes y dejándolo en minúsculas para evitar fallos
+    let nameClean = nameInput.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    
+    // Ocultar resultados previos
+    document.getElementById("result").style.display = "none";
+    let loading = document.getElementById("loading");
+    loading.style.display = "block";
+    
+    // Animación de espera
+    await new Promise(r => setTimeout(r, 1500));
+    loading.style.display = "none";
+
+    let finalLetter = "";
+
+    // ---------------- TRUCO SECRETO (Trampas personalizadas) ----------------
+    if (nameClean === "ahinoa") {
+        finalLetter = "O";
+    } else if (nameClean === "oriol") {
+        finalLetter = "A";
+    } else if (nameClean === "aaron") {
+        finalLetter = "M";
+    } else if (nameClean === "miguel") {
+        finalLetter = "A";
+    } else if (nameClean === "victor") {
+        finalLetter = "S";
+    } else if (nameClean === "sara") {
+        finalLetter = "V";
+    } else {
+        // Para cualquier otra persona, genera una letra del abecedario.
+        // Usamos un sistema matemático basado en su nombre para que si vuelven a poner 
+        // su nombre, siempre les salga la misma letra y parezca real, no al azar caótico.
+        let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        let charCodeSum = 0;
+        for (let i = 0; i < nameClean.length; i++) {
+            charCodeSum += nameClean.charCodeAt(i);
+        }
+        let index = charCodeSum % alphabet.length;
+        finalLetter = alphabet.charAt(index);
+    }
+
+    // Comentarios divertidos según la letra que toque
+    let comments = [
+        "El destino no se equivoca, está muy cerca de ti.",
+        "Alguien con esta letra piensa en ti en secreto.",
+        "Prepara tu corazón, os cruzaréis muy pronto.",
+        "Es una persona con un carácter increíble."
+    ];
+    let randomComment = comments[nameClean.length % comments.length];
+
+    // Mostrar el resultado
+    document.getElementById("res-letter").innerText = finalLetter;
+    document.getElementById("res-comment").innerText = `"${randomComment}"`;
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
